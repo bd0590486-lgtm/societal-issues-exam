@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>امتحان قضايا مجتمعية - 70 سؤال (صح أو غلط)</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --card-border: #334155;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --primary: #38bdf8;
+    --primary-hover: #0ea5e9;
+    --success: #22c55e;
+    --success-bg: rgba(34, 197, 94, 0.14);
+    --danger: #ef4444;
+    --danger-bg: rgba(239, 68, 68, 0.14);
+    --warning: #f59e0b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif; }
+  body {
+    background: linear-gradient(135deg, #0b1120 0%, #111827 50%, #0f172a 100%);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+  }
+  .container {
+    width: 100%;
+    max-width: 780px;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 1px solid var(--card-border);
+    padding-bottom: 16px;
+    margin-bottom: 22px;
+  }
+  .header h1 { font-size: 1.35rem; color: var(--primary); }
+  .badge {
+    background: rgba(56, 189, 248, 0.14);
+    color: var(--primary);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .progress-wrap {
+    width: 100%;
+    height: 10px;
+    background: #0f172a;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #0ea5e9, #38bdf8, #22c55e);
+    transition: width 0.3s ease;
+  }
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chapter-tag {
+    background: #0f172a;
+    border: 1px solid var(--card-border);
+    color: #e2e8f0;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+  }
+  .question-box {
+    background: #0f172a;
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 20px;
+    line-height: 1.8;
+    font-size: 1.15rem;
+    font-weight: 500;
+  }
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .btn {
+    padding: 15px 18px;
+    border-radius: 12px;
+    border: 2px solid transparent;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: var(--text);
+  }
+  .btn:disabled { opacity: 0.7; cursor: not-allowed; }
+  .btn-true {
+    background: rgba(34, 197, 94, 0.12);
+    border-color: rgba(34, 197, 94, 0.5);
+    color: #86efac;
+  }
+  .btn-true:hover:not(:disabled) { background: rgba(34, 197, 94, 0.25); transform: translateY(-2px); }
+  .btn-false {
+    background: rgba(239, 68, 68, 0.12);
+    border-color: rgba(239, 68, 68, 0.5);
+    color: #fca5a5;
+  }
+  .btn-false:hover:not(:disabled) { background: rgba(239, 68, 68, 0.25); transform: translateY(-2px); }
+  .btn-primary {
+    background: var(--primary);
+    color: #0f172a;
+    width: 100%;
+    padding: 14px;
+  }
+  .btn-primary:hover { background: var(--primary-hover); }
+  .btn-secondary {
+    background: #334155;
+    color: var(--text);
+    padding: 12px 18px;
+    width: 100%;
+  }
+  .btn-secondary:hover { background: #475569; }
+  .feedback {
+    display: none;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    line-height: 1.7;
+    font-size: 0.96rem;
+    border: 1px solid transparent;
+  }
+  .feedback.correct { display: block; background: var(--success-bg); border-color: var(--success); color: #dcfce7; }
+  .feedback.wrong { display: block; background: var(--danger-bg); border-color: var(--danger); color: #fee2e2; }
+  .feedback strong { display: block; margin-bottom: 4px; font-size: 1rem; }
+  .start-screen, .result-screen { text-align: center; }
+  .start-screen p { color: var(--muted); line-height: 1.8; margin: 14px 0 22px; font-size: 1.02rem; }
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .info-card {
+    background: #0f172a;
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 14px 10px;
+  }
+  .info-card .num { font-size: 1.5rem; font-weight: 800; color: var(--primary); }
+  .info-card .lbl { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+  .score-circle {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 8px solid var(--primary);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 18px auto;
+    background: #0f172a;
+  }
+  .score-circle .big { font-size: 2.4rem; font-weight: 800; color: var(--text); }
+  .score-circle .sub { font-size: 0.9rem; color: var(--muted); }
+  .stats-list { text-align: right; margin: 20px 0; display: grid; gap: 10px; }
+  .stat-item {
+    background: #0f172a;
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.92rem;
+  }
+  .review-list { text-align: right; margin-top: 20px; display: none; gap: 10px; max-height: 360px; overflow-y: auto; padding-left: 6px; }
+  .review-item {
+    background: #0f172a;
+    border-right: 4px solid var(--danger);
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+  .hidden { display: none !important; }
+  @media (max-width: 560px) {
+    .container { padding: 18px; }
+    .info-grid { grid-template-columns: 1fr; }
+    .actions { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>امتحان قضايا مجتمعية (صح / غلط)</h1>
+    <div class="badge">الدرجة النهائية: 70</div>
+  </div>
+
+  <!-- شاشة البداية -->
+  <div id="startScreen" class="start-screen">
+    <h2 style="font-size:1.3rem; margin-bottom:8px;">اختبار شامل مع تصحيح فوري</h2>
+    <p>يتضمن الامتحان <strong>70 سؤالاً جديداً ومتنوعاً</strong> من الفصول الخمسة للكتاب (14 سؤالاً لكل فصل)، كل سؤال بدرجة واحدة، لتبقى الدرجة النهائية <strong>70 درجة</strong>.</p>
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="num">70</div>
+        <div class="lbl">عدد الأسئلة</div>
+      </div>
+      <div class="info-card">
+        <div class="num">70</div>
+        <div class="lbl">الدرجة النهائية</div>
+      </div>
+      <div class="info-card">
+        <div class="num">1</div>
+        <div class="lbl">درجة كل سؤال</div>
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="startQuiz()">ابدأ الامتحان الآن</button>
+  </div>
+
+  <!-- شاشة الامتحان -->
+  <div id="quizScreen" class="hidden">
+    <div class="progress-wrap">
+      <div id="progressBar" class="progress-bar"></div>
+    </div>
+    <div class="meta-row">
+      <span id="qCounter">السؤال 1 من 70</span>
+      <span id="chapterTag" class="chapter-tag">الفصل الأول</span>
+      <span id="liveScore">الدرجة: 0 / 70</span>
+    </div>
+    <div id="questionText" class="question-box"></div>
+    <div class="actions">
+      <button id="btnTrue" class="btn btn-true" onclick="selectAnswer(true)">✔ صح</button>
+      <button id="btnFalse" class="btn btn-false" onclick="selectAnswer(false)">✖ غلط</button>
+    </div>
+    <div id="feedbackBox" class="feedback"></div>
+    <button id="nextBtn" class="btn btn-primary hidden" onclick="nextQuestion()">السؤال التالي</button>
+  </div>
+
+  <!-- شاشة النتيجة -->
+  <div id="resultScreen" class="result-screen hidden">
+    <h2 id="resultTitle" style="font-size:1.4rem;">انتهى الامتحان!</h2>
+    <div class="score-circle">
+      <div id="finalScore" class="big">0</div>
+      <div class="sub">من 70</div>
+    </div>
+    <p id="resultMessage" style="color:var(--muted); margin-bottom:14px;"></p>
+    <div id="chapterStats" class="stats-list"></div>
+    <div style="display:grid; gap:10px; margin-top:16px;">
+      <button class="btn btn-secondary" onclick="toggleReview()">عرض الأسئلة التي أخطأت فيها</button>
+      <button class="btn btn-primary" onclick="restartQuiz()">إعادة الامتحان</button>
+    </div>
+    <div id="reviewList" class="review-list"></div>
+  </div>
+</div>
+
+<script>
+const questions = [
+  // الفصل الأول: التنمية المستدامة والتغير المناخي (14 سؤال)
+  { ch: "الفصل الأول: التنمية المستدامة والتغير المناخي", q: "أوضحت اللجنة الدولية للبيئة والتنمية أن التنمية المستدامة تلبي احتياجات الحاضر دون الإضرار بقدرة الأجيال القادمة على إشباع احتياجاتها.", a: true, exp: "صحيح؛ هذا هو التعريف المعتمد للتنمية المستدامة في بداية الفصل الأول." },
+  { ch: "الفصل الأول: التنمية المستدامة والتغير المناخي", q: "ترى منظمة الأغذية والزراعة العالمية (الفاو) أن التنمية المستدامة تقتصر على الجانب الاقتصادي فقط دون الموارد الطبيعية.", a: false, exp: "غلط؛ تعرف الفاو التنمية المستدامة بأنها عملية إدارة قواعد الموارد الطبيعية وتوجيهها نحو التغير التقني والمؤسسي لضمان إشباع حاجات الأجيال الحالية والمستقبلية." },
+  { ch: "الفصل الأول: التنمية المستدامة والتغير المناخي", q: "لا تقتصر التنمية المستدامة على مجال واحد، بل تشمل الجوانب الاجتماعية والاقتصادية والبيئية والسياسية والتعليمية والتقنية.", a: true, exp: "صحيح؛ التنمية المستدامة عملية شاملة لرفع مستوى المعيشة حالياً ومستقبلاً." },
+  { ch: "الفصل الأول: التنمية المستدامة والتغير المناخي", q: "تتضمن أهداف التنمية المستدامة الأممية هدفاً مستقلاً يتعلق بـ«الحياة تحت الماء» وآخر يتعلق بـ«الحياة في البر».", a: true, exp: "صحيح؛ هما من ضمن الـ 17 هدفاً للتنمية المستدامة." },
+  { ch: "الفصل الأول: التنمية المستدامة والتغير المناخي", q: "يتضمن الهدف السادس من رؤية مصر 2030 «حوكمة مؤسسات الدولة والمجتمع» لتحقيق الشفافية والمساءلة ومحاربة الفساد.", a: true, exp: "صحيح؛ الهدف السادس في رؤية مصر 2030 يركز على الحوكمة وسيادة القانون." },
+  { ch: "الفصل الأول: التنمية المستدامة والتغير المناخي", q: "يقتصر الهدف السابع من رؤية مصر 2030 (السلام والأمن المصري) على تأمين الحدود العسكرية فقط دون الأمن الغذائي أو السيبراني.", a: false, exp: "غلط؛ يشمل الأمن بمفهومه الشامل: الغذائي والمائي وأمن الطاقة والأمن المعلوماتي (السيبراني) ومكافحة الإرهاب." },
+  { ch: "الفصل الأول: التنمية المستدامة والتغير المناخي", q: "من الغازات الحابسة للحرارة (الغازات الدفيئة) التي أشارت إليها ناسا: ثاني أكسيد الكربون والميثان والكلوروفلوروكربون.", a: true, exp: "صحيح؛ هذه الغازات تطلق نتيجة حرق الوقود وتسبب الاحترار العالمي." },
+  { ch: "الفصل الأول: التنمية المستدامة والتغير المناخي", q: "تعد إزالة الغابات من الأسباب الطبيعية للتغير المناخي التي لا دخل للإنسان فيها.", a: false, exp: "غلط؛ إزالة الغابات من الأسباب البشرية الرئيسية لأن الإنسان يقطع الأشجار للزراعة أو البناء." },
+  { ch: "الفصل الأول: التنمية المستدامة والتغير المناخي", q: "ينتج غاز الميثان من حقول زراعة الأرز ومن عملية التخمر المعوي لدى بعض حيوانات الماشية.", a: true, exp: "صحيح؛ الزراعة وتربية الماشية من المصادر البشرية لغاز الميثان." },
+  { ch: "الفصل الأول: التنمية المستدامة والتغير المناخي", q: "يُعد الإشعاع الشمسي والانفجارات البركانية من الأسباب البشرية للاحتباس الحراري.", a: false, exp: "غلط؛ هما من الأسباب الطبيعية التي لا دخل للإنسان في حدوثها." },
+  { ch: "الفصل الأول: التنمية المستدامة والتغير المناخي", q: "تتميز مصر بالوفرة المفرطة في موردي الأرض والمياه، لذا لا يؤثر تغير المناخ على قطاعها الزراعي.", a: false, exp: "غلط؛ تتميز مصر بندرة نسبية في الأرض والمياه مما يجعل قطاع الزراعة والأمن الغذائي الأكثر عرضة للتأثر." },
+  { ch: "الفصل الأول: التنمية المستدامة والتغير المناخي", q: "أعدت مصر استراتيجيتها الوطنية الأولى للتكيف مع التغيرات المناخية والحد من مخاطر الكوارث في عام 2011.", a: true, exp: "صحيح؛ بالتعاون مع وزارة البيئة وبرنامج الأمم المتحدة الإنمائي." },
+  { ch: "الفصل الأول: التنمية المستدامة والتغير المناخي", q: "في قطاع النقل المستدام بمصر، يتم التوجه لتحويل المركبات للعمل بالغاز الطبيعي واستقطاب تكنولوجيا السيارات الكهربائية.", a: true, exp: "صحيح؛ ضمن خطط خفض الانبعاثات والتحول للاقتصاد الأخضر." },
+  { ch: "الفصل الأول: التنمية المستدامة والتغير المناخي", q: "أطلقت جامعة عين شمس البرنامج التدريبي لتأهيل سفراء المناخ وإنشاء وحدة التحول الأخضر ضمن مساهماتها المناخية.", a: true, exp: "صحيح؛ كما أعدت منصة شمس بي جرين وحساب البصمة الكربونية." },
+
+  // الفصل الثاني: حقوق الإنسان (14 سؤال)
+  { ch: "الفصل الثاني: حقوق الإنسان", q: "حقوق الإنسان هي ضمانات قانونية عامة وعالمية تحمي كل إنسان دون تمييز بسبب الجنس أو اللغة أو الدين أو العرق.", a: true, exp: "صحيح؛ هذا هو التعريف الأساسي لحقوق الإنسان." },
+  { ch: "الفصل الثاني: حقوق الإنسان", q: "يجوز التنازل عن حقوق الإنسان أو بيعها لأنها حقوق قابلة للتصرف فيها.", a: false, exp: "غلط؛ حقوق الإنسان غير قابلة للتصرف فيها، فلا يجوز بيعها أو التنازل عنها أو انتزاعها." },
+  { ch: "الفصل الثاني: حقوق الإنسان", q: "تُعد حقوق الإنسان مترابطة وغير قابلة للتجزئة ويجب معاملتها على نحو شامل ومنصف.", a: true, exp: "صحيح؛ فجميعها متأصلة في كرامة الإنسان." },
+  { ch: "الفصل الثاني: حقوق الإنسان", q: "يعد الإعلان العالمي لحقوق الإنسان لعام 1948 من المصادر الوطنية وليس الدولية لحقوق الإنسان.", a: false, exp: "غلط؛ الإعلان العالمي لحقوق الإنسان من أهم المصادر الدولية." },
+  { ch: "الفصل الثاني: حقوق الإنسان", q: "يتضمن العهد الدولي الخاص بالحقوق المدنية والسياسية الحق في قرينة البراءة (البريء ما لم تثبت إدانته).", a: true, exp: "صحيح؛ كما يجرم التعذيب والاعتقال التعسفي والسخرة." },
+  { ch: "الفصل الثاني: حقوق الإنسان", q: "يضمن العهد الدولي الخاص بالحقوق الاقتصادية والاجتماعية والثقافية حقوقاً مثل التملك والعمل والصحة والتعليم.", a: true, exp: "صحيح؛ والضمان الاجتماعي أيضاً." },
+  { ch: "الفصل الثاني: حقوق الإنسان", q: "تشجب الاتفاقية الدولية للقضاء على جميع أشكال التمييز العنصري أي تمييز أو استثناء يقوم على العرق أو اللون أو الأصل.", a: true, exp: "صحيح؛ وتلزم الدول بانتهاج سياسات للقضاء عليه." },
+  { ch: "الفصل الثاني: حقوق الإنسان", q: "تركز اتفاقية القضاء على جميع أشكال التمييز ضد المرأة على التعليم فقط دون العمل أو الحياة السياسية.", a: false, exp: "غلط؛ تسعى لتحقيق المساواة في كافة المجالات: التعليم والعمل والحياة العامة والسياسية والاقتصادية والاجتماعية." },
+  { ch: "الفصل الثاني: حقوق الإنسان", q: "تقر اتفاقية حقوق الطفل حق الطفل في الاسم منذ ولادته والحق في الحصول على الجنسية.", a: true, exp: "صحيح؛ وتؤكد حمايته من الاستغلال الاقتصادي والجنسي." },
+  { ch: "الفصل الثاني: حقوق الإنسان", q: "تعالج الاتفاقية الدولية لحماية حقوق العمال المهاجرين وأفراد أسرهم المشاكل المتعلقة بالهجرة غير الشرعية والاتجار بهم.", a: true, exp: "صحيح؛ وتهدف لحمايتهم من الاستغلال." },
+  { ch: "الفصل الثاني: حقوق الإنسان", q: "يُعرف التشريع العادي (القانون) بأنه القواعد التي تصدرها السلطة التنفيذية كاللوائح.", a: false, exp: "غلط؛ التشريع العادي تصدره السلطة التشريعية، أما اللوائح (التشريع الفرعي) فتصدرها السلطة التنفيذية." },
+  { ch: "الفصل الثاني: حقوق الإنسان", q: "يجب أن تكون جميع التشريعات الصادرة في الدولة متوافقة مع أحكام الدستور وإلا وُصمت بعدم الدستورية.", a: true, exp: "صحيح؛ لأن الدستور هو التشريع الأسمى في الدولة." },
+  { ch: "الفصل الثاني: حقوق الإنسان", q: "من أمثلة الحقوق السياسية: حق الانتخاب وحق الترشيح وحق إبداء الرأي في الاستفتاء وتكوين الأحزاب.", a: true, exp: "صحيح؛ وتثبت للشخص بصفته مواطناً في الدولة." },
+  { ch: "الفصل الثاني: حقوق الإنسان", q: "وفقاً للدستور المصري، يجوز إلزام أي مواطن بالعمل جبراً في جميع الأحوال دون قانون أو مقابل عادل.", a: false, exp: "غلط؛ لا يجوز إلزام أي مواطن بالعمل جبراً إلا بمقتضى قانون ولأداء خدمة عامة لمدة محددة وبمقابل عادل." },
+
+  // الفصل الثالث: الشفافية ومكافحة الفساد (14 سؤال)
+  { ch: "الفصل الثالث: الشفافية ومكافحة الفساد", q: "تعني الشفافية الوضوح التام في اتخاذ القرارات وعلنية الإجراءات وإتاحة المعلومات للمراقبة والمساءلة.", a: true, exp: "صحيح؛ وترتبط ارتباطاً وثيقاً بحقوق الإنسان في الحصول على المعلومات." },
+  { ch: "الفصل الثالث: الشفافية ومكافحة الفساد", q: "تشير النزاهة إلى الالتزام بالقيم والمبادئ الأساسية وأخلاقيات العمل كالصدق والأمانة والإخلاص.", a: true, exp: "صحيح؛ النزاهة تتعلق بالقيم الأخلاقية والمعنوية." },
+  { ch: "الفصل الثالث: الشفافية ومكافحة الفساد", q: "تعرّف منظمة الشفافية الدولية الفساد بأنه سوء استخدام الشخص للمنصب العام لتحقيق مصلحة خاصة لنفسه أو جماعته.", a: true, exp: "صحيح؛ هذا هو تعريف منظمة الشفافية الدولية." },
+  { ch: "الفصل الثالث: الشفافية ومكافحة الفساد", q: "في جريمة الرشوة، يُطلق على الموظف العام الذي يأخذ العطية أو يقبلها اسم «الراشي».", a: false, exp: "غلط؛ الموظف العام يسمى «المرتشي»، أما صاحب المصلحة الذي يقدم العطية فيسمى «الراشي»." },
+  { ch: "الفصل الثالث: الشفافية ومكافحة الفساد", q: "يُقصد باختلاس الأموال العامة عبث الموظف بما أُؤتمن عليه من مال عام أو أوراق في حيازته بسبب وظيفته.", a: true, exp: "صحيح؛ ويعاقب عليها المشرع بالسجن المشدد." },
+  { ch: "الفصل الثالث: الشفافية ومكافحة الفساد", q: "يهدف غسل الأموال (تبييض الأموال) إلى إخفاء المصدر غير المشروع للأموال المتحصلة من الجرائم وإظهارها كأموال مشروعة.", a: true, exp: "صحيح؛ مثل تهريبها أو تحويلها إلى ذهب وعقارات." },
+  { ch: "الفصل الثالث: الشفافية ومكافحة الفساد", q: "الكسب غير المشروع يعني زيادة ممتلكات الموظف بشكل يتناسب تماماً مع دخله الوظيفي الرسمي.", a: false, exp: "غلط؛ هو زيادة الممتلكات بشكل لا يتناسب مع الدخل ولا يستطيع المثري تعليله بصورة معقولة." },
+  { ch: "الفصل الثالث: الشفافية ومكافحة الفساد", q: "يؤدي الفساد الإداري إلى استبدال الكفاءة بالمحسوبية واستبدال الصالح العام بالمصالح الخاصة.", a: true, exp: "صحيح؛ وهو ما يربك معايير المؤسسات ويمنع تطورها." },
+  { ch: "الفصل الثالث: الشفافية ومكافحة الفساد", q: "المحاباة هي تفضيل طرف على طرف آخر في العقود أو التعيينات دون وجه حق متخطياً المستحقين.", a: true, exp: "صحيح؛ وهي صورة من صور الفساد الإداري." },
+  { ch: "الفصل الثالث: الشفافية ومكافحة الفساد", q: "تُعد الواسطة تدخلاً لصالح شخص أو جماعة معينة لأسباب القرابة أو الانتماء رغم عدم الكفاءة.", a: true, exp: "صحيح؛ وتضر بمبدأ تكافؤ الفرص." },
+  { ch: "الفصل الثالث: الشفافية ومكافحة الفساد", q: "الفساد السياسي يحدث عند إساءة استخدام السلطة العامة لتحقيق مصلحة خاصة لمجموعة أو حزب معين بالمخالفة للقانون.", a: true, exp: "صحيح؛ كالانحياز في توزيع المناصب أو تسريب المعلومات." },
+  { ch: "الفصل الثالث: الشفافية ومكافحة الفساد", q: "تقتصر الأجهزة الرقابية لمكافحة الفساد في مصر على هيئة الرقابة الإدارية فقط.", a: false, exp: "غلط؛ تتعدد الأجهزة وتشمل نيابة الأموال العامة وجهاز الكسب غير المشروع والجهاز المركزي للمحاسبات والرقابة الإدارية والنيابة الإدارية وغيرها." },
+  { ch: "الفصل الثالث: الشفافية ومكافحة الفساد", q: "من التدابير الوقائية لمكافحة الفساد حماية المبلغين والشهود والخبراء والتحفظ على العائدات الإجرامية.", a: true, exp: "صحيح؛ لحين الفصل القضائي في دعاوى الفساد." },
+  { ch: "الفصل الثالث: الشفافية ومكافحة الفساد", q: "يُكتفى بالتعويض المادي عند مخالفة ميثاق النزاهة دون وضع الطرف المخالف في القائمة السوداء.", a: false, exp: "غلط؛ يُعد العقد باطلاً مع الحق في التعويض وحرمانه من الضمان ووضعه في القائمة السوداء." },
+
+  // الفصل الرابع: التربية الإعلامية الرقمية (14 سؤال)
+  { ch: "الفصل الرابع: التربية الإعلامية الرقمية", q: "يعرّف آرت سيلفر بلات التربية الإعلامية بأنها الوعي بتأثير وسائل الإعلام في الفرد والمجتمع والقدرة على تحليل رسائلها.", a: true, exp: "صحيح؛ وتشمل فهم عملية الاتصال الجماهيري." },
+  { ch: "الفصل الرابع: التربية الإعلامية الرقمية", q: "من أهداف التربية الإعلامية التقييم النقدي للإعلام ومصادر المعلومات وفحص موثوقيتها ودقتها.", a: true, exp: "صحيح؛ عبر المقارنة بين مصادر مختلفة ومراعاة الدقة والتحيز." },
+  { ch: "الفصل الرابع: التربية الإعلامية الرقمية", q: "يشير التفكير التحليلي إلى تجزئة المادة العلمية إلى عناصر فرعية وإدراك العلاقات والروابط بينها.", a: true, exp: "صحيح؛ مما يساعد على فهم البيانات وتنظيمها." },
+  { ch: "الفصل الرابع: التربية الإعلامية الرقمية", q: "من مهارات التفكير النقدي وفقاً لواطسون وجلاسر: التعرف على الافتراضات، التفسير، الاستنتاج، وتقويم الحجج.", a: true, exp: "صحيح؛ وهي أربع مهارات أساسية في التفكير الناقد." },
+  { ch: "الفصل الرابع: التربية الإعلامية الرقمية", q: "الإعلام الرقمي هو الإعلام الذي يعتمد على الوسائط الإلكترونية ويسر التفاعلية بين المستخدمين ومصادر المعلومات.", a: true, exp: "صحيح؛ وأدى لظهور صحافة المواطن والتسويق الإلكتروني." },
+  { ch: "الفصل الرابع: التربية الإعلامية الرقمية", q: "تسمح نظرية المسؤولية الاجتماعية بانتهاك سمعة الأفراد والأمن القومي باعتبارها حرية مطلقة.", a: false, exp: "غلط؛ تؤكد أن حرية التعبير حق وواجب ومسؤولية تتطلب الالتزام بمعايير مهنية وأخلاقية." },
+  { ch: "الفصل الرابع: التربية الإعلامية الرقمية", q: "يُعرف السب بأنه خدش شرف شخص عمداً دون أن يتضمن إسناد واقعة معينة إليه.", a: true, exp: "صحيح؛ بعكس القذف الذي يتضمن إسناد واقعة محددة." },
+  { ch: "الفصل الرابع: التربية الإعلامية الرقمية", q: "لا يواجه مستخدمو شبكات التواصل الاجتماعي خطر سرقة الحسابات أو انتحال الهوية الشخصية.", a: false, exp: "غلط؛ التعدي على البيانات الشخصية وانتحال الهوية من أبرز الجرائم الإلكترونية." },
+  { ch: "الفصل الرابع: التربية الإعلامية الرقمية", q: "استغلت عصابات الاتجار بالبشر وتجارة المخدرات الإنترنت وصفحات التواصل المجهولة للترويج لأنشطتها.", a: true, exp: "صحيح؛ وتستخدم أحياناً شبكات مشفرة لإخفاء الهوية." },
+  { ch: "الفصل الرابع: التربية الإعلامية الرقمية", q: "أطلق الجيش الأمريكي على حروب الجيل الرابع اسم «الحرب اللامتماثلة» لأنها لا تتم بين جيشين نظاميين على أرض المعركة.", a: true, exp: "صحيح؛ وتستخدم وسائل اقتصادية وسياسية وإعلامية وثقافية." },
+  { ch: "الفصل الرابع: التربية الإعلامية الرقمية", q: "حروب الجيل الأول هي الحرب الوقائية أو الاستباقية التي تشنها دولة قبل أن تهاجمها دولة أخرى.", a: false, exp: "غلط؛ هذا تعريف حروب الجيل الثالث، أما الأول فحرب تقليدية بين جيشين." },
+  { ch: "الفصل الرابع: التربية الإعلامية الرقمية", q: "حروب الجيل الخامس تركز على إحداث فجوة بين الدولة والمجتمع وإحداث خلل في علاقتهما دون اللجوء إلى السلاح.", a: true, exp: "صحيح؛ وهي تطوير لآليات حروب الجيل الرابع." },
+  { ch: "الفصل الرابع: التربية الإعلامية الرقمية", q: "يمكن استخدام الحرب النفسية بشكل إيجابي في السلم لرفع الروح المعنوية وتعزيز الترابط الاجتماعي والانتماء.", a: true, exp: "صحيح؛ وبشكل سلبي في الصراعات لتحطيم معنويات الأعداء." },
+  { ch: "الفصل الرابع: التربية الإعلامية الرقمية", q: "أُطلق على تنظيم داعش لقب «الخلافة الرقمية» لتوسعه في استخدام الإنترنت وشبكات التواصل الاجتماعي.", a: true, exp: "صحيح؛ وكان أكثر تطوراً في استخدام الإنترنت من تنظيم القاعدة." },
+
+  // الفصل الخامس: الزيادة السكانية والصحة الإنجابية (14 سؤال)
+  { ch: "الفصل الخامس: الزيادة السكانية والصحة الإنجابية", q: "تنشأ المشكلة السكانية عندما تعجز معدلات التنمية الاقتصادية والاجتماعية عن ملاحقة معدلات النمو السكاني.", a: true, exp: "صحيح؛ مما يؤدي لزيادة معدلات الفقر والضغط على الموارد." },
+  { ch: "الفصل الخامس: الزيادة السكانية والصحة الإنجابية", q: "تتلخص أبعاد المشكلة السكانية في مصر في ثلاثة أبعاد: النمو السريع، التوزيع غير المتوازن، وانخفاض الخصائص السكانية.", a: true, exp: "صحيح؛ هذه هي الأبعاد الثلاثة الرئيسية في الكتاب." },
+  { ch: "الفصل الخامس: الزيادة السكانية والصحة الإنجابية", q: "انخفض معدل الوفيات في مصر تدريجياً نتيجة تحسن الخدمات الصحية وتوفير الأمصال والمياه النقية والصرف الصحي.", a: true, exp: "صحيح؛ ووصل إلى 5.7 في الألف عام 2019م." },
+  { ch: "الفصل الخامس: الزيادة السكانية والصحة الإنجابية", q: "تتسم الهجرة الخارجية للمصريين في أغلب الأحيان بأنها هجرة دائمة وليست مؤقتة.", a: false, exp: "غلط؛ تتسم الهجرة في مصر غالباً بأنها هجرة مؤقتة." },
+  { ch: "الفصل الخامس: الزيادة السكانية والصحة الإنجابية", q: "يُقصد بالكثافة السكانية: عدد السكان لكل كيلو متر مربع من مساحة الدولة.", a: true, exp: "صحيح؛ وهو التعريف المذكور في هامش الفصل الخامس." },
+  { ch: "الفصل الخامس: الزيادة السكانية والصحة الإنجابية", q: "تُمثل فئة الأطفال (أقل من 15 سنة) فئة منتجة وليست معالة في التركيب العمري لمصر.", a: false, exp: "غلط؛ تمثل فئة معالة ومستهلكة تشكل عبئاً على الاقتصاد والموارد." },
+  { ch: "الفصل الخامس: الزيادة السكانية والصحة الإنجابية", q: "ارتفعت نسبة الأمية بين الإناث في مصر مقارنة بالذكور وفقاً لبيانات تعداد عام 2017.", a: true, exp: "صحيح؛ بلغت 30.8% للإناث مقابل 21.2% للذكور." },
+  { ch: "الفصل الخامس: الزيادة السكانية والصحة الإنجابية", q: "تتركز النسبة الأكبر من المتعطلين (البطالة) في مصر في الفئة العمرية فوق سن الخمسين.", a: false, exp: "غلط؛ تتركز البطالة في سن الشباب، حيث إن نحو 90% من المتعطلين أعمارهم أقل من 30 سنة." },
+  { ch: "الفصل الخامس: الزيادة السكانية والصحة الإنجابية", q: "لتحويل الزيادة إلى هبة ديموجرافية، يلزم أن يصل معدل النمو الاقتصادي إلى ثلاثة أمثال معدل النمو السكاني على الأقل.", a: true, exp: "صحيح؛ ليرتفع متوسط نصيب الفرد وتنخفض معدلات الفقر." },
+  { ch: "الفصل الخامس: الزيادة السكانية والصحة الإنجابية", q: "تشمل الفئات المستهدفة بخدمات الصحة الإنجابية: الرجال والنساء في سن الإنجاب، المراهقين، النساء بعد سن الإنجاب، والأطفال بعد الولادة.", a: true, exp: "صحيح؛ جميع هذه الفئات مشمولة." },
+  { ch: "الفصل الخامس: الزيادة السكانية والصحة الإنجابية", q: "تهدف رعاية ما قبل الزواج إلى التثقيف الصحي وتهيئة الأفراد طبياً ونفسياً واجتماعياً للزواج والتخطيط السليم للحمل.", a: true, exp: "صحيح؛ لضمان إنجاب أطفال أصحاء." },
+  { ch: "الفصل الخامس: الزيادة السكانية والصحة الإنجابية", q: "يسهم تنظيم توقيتات الإنجاب في تعافي الأم بدنياً وعاطفياً وتحسين صحة الأطفال وتغذيتهم.", a: true, exp: "صحيح؛ كما يقلل حالات الإجهاض." },
+  { ch: "الفصل الخامس: الزيادة السكانية والصحة الإنجابية", q: "لا يواجه تنظيم الأسرة أي معوقات من قبيل نقص المعلومات أو المخاوف من الآثار الجانبية.", a: false, exp: "غلط؛ من أسباب عدم الاستخدام: نقص المعلومات، المخاوف من الآثار الجانبية، المعارضة من المحيطين، وانخفاض جودة الخدمات أو صعوبة الحصول عليها." },
+  { ch: "الفصل الخامس: الزيادة السكانية والصحة الإنجابية", q: "تتزايد مخاطر الإنجاب مثل الإصابة بالتوحد أو متلازمة داون أو السكري مع تقدم سن المرأة.", a: true, exp: "صحيح؛ لذا يجب إدراك ذلك عند التخطيط لإنشاء عائلة." }
+];
+
+let current = 0;
+let score = 0;
+let wrongAnswers = [];
+let chapterScores = {};
+
+function startQuiz() {
+  current = 0;
+  score = 0;
+  wrongAnswers = [];
+  chapterScores = {};
+  questions.forEach(item => {
+    if (!chapterScores[item.ch]) chapterScores[item.ch] = { correct: 0, total: 0 };
+    chapterScores[item.ch].total += 1;
+  });
+  document.getElementById("startScreen").classList.add("hidden");
+  document.getElementById("resultScreen").classList.add("hidden");
+  document.getElementById("quizScreen").classList.remove("hidden");
+  document.getElementById("reviewList").style.display = "none";
+  showQuestion();
+}
+
+function showQuestion() {
+  const item = questions[current];
+  document.getElementById("qCounter").textContent = `السؤال ${current + 1} من ${questions.length}`;
+  document.getElementById("chapterTag").textContent = item.ch;
+  document.getElementById("liveScore").textContent = `الدرجة: ${score} / 70`;
+  document.getElementById("questionText").textContent = item.q;
+  document.getElementById("progressBar").style.width = `${(current / questions.length) * 100}%`;
+
+  const fb = document.getElementById("feedbackBox");
+  fb.className = "feedback";
+  fb.innerHTML = "";
+  document.getElementById("nextBtn").classList.add("hidden");
+  document.getElementById("btnTrue").disabled = false;
+  document.getElementById("btnFalse").disabled = false;
+}
+
+function selectAnswer(choice) {
+  const item = questions[current];
+  document.getElementById("btnTrue").disabled = true;
+  document.getElementById("btnFalse").disabled = true;
+
+  const fb = document.getElementById("feedbackBox");
+  if (choice === item.a) {
+    score += 1;
+    chapterScores[item.ch].correct += 1;
+    fb.className = "feedback correct";
+    fb.innerHTML = `<strong>إجابة صحيحة! (+1 درجة)</strong>${item.exp}`;
+  } else {
+    wrongAnswers.push({ index: current + 1, q: item.q, right: item.a ? "صح" : "غلط", exp: item.exp });
+    fb.className = "feedback wrong";
+    fb.innerHTML = `<strong>إجابة خاطئة! الإجابة الصحيحة هي: ${item.a ? "صح" : "غلط"}</strong>${item.exp}`;
+  }
+
+  document.getElementById("liveScore").textContent = `الدرجة: ${score} / 70`;
+  document.getElementById("progressBar").style.width = `${((current + 1) / questions.length) * 100}%`;
+
+  const nextBtn = document.getElementById("nextBtn");
+  nextBtn.textContent = current === questions.length - 1 ? "عرض النتيجة النهائية" : "السؤال التالي";
+  nextBtn.classList.remove("hidden");
+}
+
+function nextQuestion() {
+  current += 1;
+  if (current < questions.length) {
+    showQuestion();
+  } else {
+    showResults();
+  }
+}
+
+function showResults() {
+  document.getElementById("quizScreen").classList.add("hidden");
+  document.getElementById("resultScreen").classList.remove("hidden");
+  document.getElementById("finalScore").textContent = score;
+
+  const pct = Math.round((score / 70) * 100);
+  let msg = "";
+  if (pct >= 90) msg = `ممتاز جداً! نسبتك ${pct}% — جاهز للامتحان بثقة.`;
+  else if (pct >= 75) msg = `جيد جداً! نسبتك ${pct}% — راجع الأخطاء البسيطة لتصل للدرجة الكاملة.`;
+  else if (pct >= 50) msg = `مقبول (${pct}%) — يُنصح بمراجعة الفصول التي انخفضت فيها درجتك.`;
+  else msg = `تحتاج إلى مراجعة إضافية (${pct}%) — حاول إعادة الامتحان بعد المذاكرة.`;
+  document.getElementById("resultMessage").textContent = msg;
+
+  const statsEl = document.getElementById("chapterStats");
+  statsEl.innerHTML = "";
+  Object.keys(chapterScores).forEach(ch => {
+    const s = chapterScores[ch];
+    const div = document.createElement("div");
+    div.className = "stat-item";
+    div.innerHTML = `<span>${ch}</span><strong>${s.correct} / ${s.total}</strong>`;
+    statsEl.appendChild(div);
+  });
+
+  const revEl = document.getElementById("reviewList");
+  revEl.innerHTML = "";
+  if (wrongAnswers.length === 0) {
+    revEl.innerHTML = `<div class="stat-item" style="border-color:var(--success); color:#86efac;">أحسنت! لم تخطئ في أي سؤال.</div>`;
+  } else {
+    wrongAnswers.forEach(w => {
+      const div = document.createElement("div");
+      div.className = "review-item";
+      div.innerHTML = `<strong>سؤال ${w.index}:</strong> ${w.q}<br><span style="color:#86efac;">الإجابة الصحيحة: ${w.right}</span> — ${w.exp}`;
+      revEl.appendChild(div);
+    });
+  }
+}
+
+function toggleReview() {
+  const revEl = document.getElementById("reviewList");
+  revEl.style.display = revEl.style.display === "grid" ? "none" : "grid";
+}
+
+function restartQuiz() {
+  startQuiz();
+}
+</script>
+</body>
+</html>
